@@ -1,5 +1,11 @@
 # Changelog / Cambios
 
+## 0.1.12 · 2026-11-29
+
+- Accept unsigned positive timezone offsets from the public F1 SessionInfo feed, including Qatar's `03:00:00`, while retaining signed offsets.
+- Recover valid session dates, season checks, driver timing rows and the live-only road. Continue requiring an active session, fresh source data and a connected feed; do not infer live status from the schedule alone.
+- Verified during the real Qatar race: 22 driver rows, changing lap times/gaps, visible live road, existing cards and Alonso retained.
+
 ## 0.1.11 · 2026-11-22
 
 - Complete the information cleanup across all cards: collapse inline car-selection help and the programme timezone explanation under the information icon.

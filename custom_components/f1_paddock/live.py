@@ -60,8 +60,10 @@ def session_date(info, field):
         d = datetime.fromisoformat(value)
         if d.tzinfo:
             return d
-        offset = info.get("GmtOffset", "+00:00:00")
-        return datetime.fromisoformat(value + offset[:6])
+        offset = str(info.get("GmtOffset", "+00:00:00"))
+        if offset[:1] not in {"+", "-"}:
+            offset = "+" + offset
+        return datetime.fromisoformat(value + offset)
     except ValueError:
         return None
 

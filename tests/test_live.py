@@ -109,3 +109,21 @@ def test_timing_marks_are_explicit_and_sparse_sectors_keep_their_index(fixture):
     assert data["timing_received_at"] == received
     state.apply("SessionInfo", {"Key": 999999})
     assert state.timing_received_at is None
+
+
+def test_unsigned_qatar_offset_keeps_current_race_live_and_pilots_visible(fixture):
+    state = active_state(fixture)
+    state.apply("SessionInfo", {"StartDate": "2026-11-29T19:00:00", "EndDate": "2026-11-29T21:00:00", "GmtOffset": "03:00:00"})
+    state.timing_at = "2026-11-29T16:18:55.377Z"
+    data = state.snapshot([], 2026, datetime(2026, 11, 29, 16, 19, tzinfo=timezone.utc))
+    assert data["phase"] == "live"
+    assert data["start"] == "2026-11-29T19:00:00+03:00"
+    assert len(data["rows"]) == 22
+
+
+def test_signed_and_invalid_session_offsets():
+    from custom_components.f1_paddock.live import session_date
+    for offset, expected in [("03:00:00", 3), ("+03:00:00", 3), ("-03:00:00", -3), ("00:00:00", 0)]:
+        date = session_date({"StartDate": "2026-11-29T19:00:00", "GmtOffset": offset}, "StartDate")
+        assert date.utcoffset().total_seconds() == expected * 3600
+    assert session_date({"StartDate": "2026-11-29T19:00:00", "GmtOffset": "invalid"}, "StartDate") is None

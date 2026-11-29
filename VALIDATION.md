@@ -1,3 +1,10 @@
+## 0.1.12 · real Qatar live-session recovery · 2026-11-29
+
+- The public Qatar SessionInfo reported `GmtOffset: 03:00:00` without a leading plus. The previous parser rejected the dates, producing waiting state and no driver rows despite current timing messages. Normalize an unsigned offset to positive before parsing.
+- 58 backend tests and Ruff passed, including signed/unsigned/invalid offset coverage and a current Qatar race regression with 22 pilots. Freshness, connection and season safeguards remain enforced.
+- Applied the fix in HA and restarted with explicit owner authorization. Real race validation confirmed live phase, 22 timing rows, laps advancing from 13 to 14 and changing gaps; the road appeared with Alonso highlighted. All 13 cards and the favorite were retained.
+- Packaging checks and exact-commit HACS/hassfest validation are required before publication.
+
 ## 0.1.11 · complete comment cleanup · 2026-11-22
 
 All visible cards were inspected in the existing HA dashboard: no explanatory `.tiny`, freshness or color-legend elements remain outside collapsed details; the finished-session road stays hidden and Alonso is retained. Empty podium and missing standing labels are simplified. Repeat the 31 frontend checks, syntax and three packaging checks before publishing; GitHub validates the exact release commit with package, HACS and hassfest jobs.
